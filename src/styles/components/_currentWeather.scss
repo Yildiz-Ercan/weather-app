@@ -19,50 +19,47 @@ body {
   overflow-x: hidden;
 }
 
-.weather-card {
-  &--current[hidden] {
+.weather-card-current {
+  &[hidden] {
     display: none;
   }
 
-  &--current {
-    position: relative;
-    width: 100%;
-    min-height: 16rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem 1rem;
-    border: 1px solid $glass-border;
-    border-radius: 1.5rem;
-    color: $text-color;
-    background: linear-gradient(145deg, $glass-highlight, $glass-fill);
-    box-shadow:
-      0 1rem 2.5rem $weather-shadow,
-      inset 0 1px $glass-inset-highlight;
-    backdrop-filter: blur(1.25rem);
-    text-align: center;
+  position: relative;
+  width: 100%;
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: $text-color;
+  background: transparent;
+  text-align: center;
+
+  &__city,
+  &__condition,
+  &__min-temp,
+  &__max-temp {
+    margin: 0;
   }
 
   &__city {
-    margin: 0 0 1rem;
     color: $text-high-emphasis;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   &__temp {
-    margin: 0;
-    font-size: clamp(4.5rem, 20vw, 6.5rem);
+    font-size: clamp(2rem, 10vw, 3rem);
     font-weight: 300;
     line-height: 0.85;
     letter-spacing: -0.08em;
     text-shadow: 0 0.75rem 1.5rem $temperature-shadow;
+    margin-bottom: 0.5rem;
   }
 
   &__condition {
-    margin: 1rem 0 0;
     color: $text-low-emphasis;
     font-size: 1rem;
     font-weight: 600;
@@ -71,12 +68,12 @@ body {
   &__temperatures {
     display: flex;
     justify-content: center;
+    margin-top: -0.5rem;
     gap: 0.5rem;
   }
 
   &__min-temp,
   &__max-temp {
-    margin: 0.5rem 0 0;
     color: $text-low-emphasis;
     font-size: 0.95rem;
     font-weight: 600;
@@ -90,12 +87,10 @@ body {
     justify-content: center;
   }
 
-  .weather-card {
-    &--current {
-      width: min(24rem, calc(100% - 2rem));
-      min-height: 27rem;
-      margin-top: 8vh;
-    }
+  .weather-card-current {
+    width: min(24rem, calc(100% - 2rem));
+    min-height: 27rem;
+    margin-top: 8vh;
 
     &__city {
       font-size: 1.4rem;

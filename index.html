@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>weather-app</title>
+    <title>Wetter App</title>
     <link rel="stylesheet" href="/src/styles/main.scss" />
   </head>
   <body>
-    <div class="loading">
+    <div class="loading" role="status" aria-live="polite">
       <div class="loading__message">Lade Berlin...</div>
-      <div class="lds-spinner">
+      <div class="lds-spinner" aria-hidden="true">
         <div></div>
         <div></div>
         <div></div>
@@ -25,15 +25,23 @@
         <div></div>
       </div>
     </div>
-    <div class="weather-card weather-card--current" hidden>
-      <p class="weather-card__city"></p>
-      <p class="weather-card__temp"></p>
-      <p class="weather-card__condition"></p>
-      <div class="weather-card__temperatures">
-        <p class="weather-card__min-temp"></p>
-        <p class="weather-card__max-temp"></p>
+
+    <div class="weather-card-current" hidden>
+      <p class="weather-card-current__city"></p>
+      <p class="weather-card-current__temp"></p>
+      <p class="weather-card-current__condition"></p>
+
+      <div class="weather-card-current__temperatures">
+        <p class="weather-card-current__min-temp"></p>
+        <p class="weather-card-current__max-temp"></p>
       </div>
     </div>
+
+    <div class="weather-card-forecast" hidden>
+      <p class="weather-card-forecast__text"></p>
+      <div class="weather-card-forecast__wrapper"></div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
