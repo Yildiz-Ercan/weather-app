@@ -1,0 +1,53 @@
+@use "../abstracts/variables" as *;
+
+.loading {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  &__message {
+    color: $text-medium-emphasis;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+
+  &--hidden {
+    display: none;
+  }
+
+  &--error .lds-spinner {
+    display: none;
+  }
+}
+
+.lds-spinner {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border: 0.3rem solid $spinner-track;
+  border-top-color: $text-color;
+  border-radius: 50%;
+  box-shadow: 0 0.4rem 0.8rem $spinner-shadow;
+  animation: loading-spin 0.8s linear infinite;
+}
+
+.lds-spinner > div {
+  display: none;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lds-spinner {
+    animation-duration: 1.8s;
+  }
+}

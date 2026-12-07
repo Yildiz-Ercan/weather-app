@@ -1,16 +1,26 @@
-import "./main.scss";
+import { renderCurrentWeather } from "./js/components/currentWeatherComponent";
 import {
   getLocation,
   getWeather,
   getWeatherForecast,
 } from "./js/weatherClient";
+import {
+  hideLoading,
+  showLoading,
+  showLoadingError,
+} from "./js/components/loading";
 
-const weather = await getWeather("Berlin");
-const weatherForecast = await getWeatherForecast("Hamburg", 3);
-const locationByCityName = await getLocation("Hamburg", null);
-const locationById = await getLocation(null, 585936);
+async function loadWeather() {
+  showLoading("Lade Berlin...");
 
-console.log("weather: ", weather);
-console.log("weatherForecast: ", weatherForecast);
-console.log(`Location by city name: ${JSON.stringify(locationByCityName)}`);
-console.log(`Location by ID: ${JSON.stringify(locationById)}`);
+  try {
+    const forecast = await getWeatherForecast("Berlin", 1);
+    renderCurrentWeather(forecast);
+    hideLoading();
+  } catch (error) {
+    console.error("Wetterdaten konnten nicht geladen werden:", error);
+    showLoadingError();
+  }
+}
+
+loadWeather();

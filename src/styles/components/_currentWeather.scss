@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as *;
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1rem;
+  background:
+    radial-gradient(
+      circle at 75% 15%,
+      $weather-background-glow,
+      transparent 18rem
+    ),
+    linear-gradient(
+      145deg,
+      $weather-sky-light 0%,
+      $weather-sky-mid 48%,
+      $weather-sky-dark 100%
+    );
+  overflow-x: hidden;
+}
+
+.weather-card {
+  &--current[hidden] {
+    display: none;
+  }
+
+  &--current {
+    position: relative;
+    width: 100%;
+    min-height: 16rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid $glass-border;
+    border-radius: 1.5rem;
+    color: $text-color;
+    background: linear-gradient(145deg, $glass-highlight, $glass-fill);
+    box-shadow:
+      0 1rem 2.5rem $weather-shadow,
+      inset 0 1px $glass-inset-highlight;
+    backdrop-filter: blur(1.25rem);
+    text-align: center;
+  }
+
+  &__city {
+    margin: 0 0 1rem;
+    color: $text-high-emphasis;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__temp {
+    margin: 0;
+    font-size: clamp(4.5rem, 20vw, 6.5rem);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    text-shadow: 0 0.75rem 1.5rem $temperature-shadow;
+  }
+
+  &__condition {
+    margin: 1rem 0 0;
+    color: $text-low-emphasis;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__temperatures {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &__min-temp,
+  &__max-temp {
+    margin: 0.5rem 0 0;
+    color: $text-low-emphasis;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 48rem) {
+  body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .weather-card {
+    &--current {
+      width: min(24rem, calc(100% - 2rem));
+      min-height: 27rem;
+      margin-top: 8vh;
+    }
+
+    &__city {
+      font-size: 1.4rem;
+    }
+
+    &__temp {
+      font-size: clamp(5.5rem, 10vw, 7.5rem);
+    }
+
+    &__condition {
+      font-size: 1.1rem;
+    }
+  }
+}

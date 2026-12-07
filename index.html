@@ -5,8 +5,35 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>weather-app</title>
+    <link rel="stylesheet" href="/src/styles/main.scss" />
   </head>
   <body>
+    <div class="loading">
+      <div class="loading__message">Lade Berlin...</div>
+      <div class="lds-spinner">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="weather-card weather-card--current" hidden>
+      <p class="weather-card__city"></p>
+      <p class="weather-card__temp"></p>
+      <p class="weather-card__condition"></p>
+      <div class="weather-card__temperatures">
+        <p class="weather-card__min-temp"></p>
+        <p class="weather-card__max-temp"></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
