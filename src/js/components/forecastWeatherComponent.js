@@ -27,20 +27,12 @@ export function renderForecastWeather(weather) {
     `Heute: ${today.day.condition.text}. ` +
     `Der Wind erreicht bis zu ${maxWind} km/h.`;
 
-  const startDate = new Date(`${location.localtime.replace(" ", "T")}:00Z`);
-  startDate.setUTCMinutes(0, 0, 0);
-
-  const endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000);
-
-  const startTime = startDate.toISOString().slice(0, 16);
-  const endTime = endDate.toISOString().slice(0, 16);
+  const startTime = `${location.localtime.slice(0, 13)}:00`;
 
   const upcomingHours = forecast.forecastday
     .flatMap((day) => day.hour)
-    .filter((hour) => {
-      const hourTime = hour.time.replace(" ", "T");
-      return hourTime >= startTime && hourTime < endTime;
-    });
+    .filter((hour) => hour.time >= startTime)
+    .slice(0, 24);
 
   const hourItems = upcomingHours.map((hour, index) => {
     const item = document.createElement("div");
