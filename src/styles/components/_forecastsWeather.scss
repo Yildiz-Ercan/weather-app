@@ -4,7 +4,7 @@
   width: calc(100% - 2rem);
   margin: 1rem auto;
   box-sizing: border-box;
-  padding: 0.75rem;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
   background: linear-gradient(145deg, $glass-highlight, $glass-fill);
   box-shadow:
     0 1rem 2.5rem $weather-shadow,
@@ -45,5 +45,12 @@
     width: 2rem;
     height: 2rem;
     object-fit: contain;
+  }
+}
+
+@media (min-width: 48rem) {
+  .weather-card-forecasts__wrapper {
+    justify-content: center;
+    column-gap: 3rem;
   }
 }

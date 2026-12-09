@@ -3,7 +3,7 @@
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
   background:
     radial-gradient(
       circle at 75% 15%,
@@ -25,13 +25,14 @@ body {
   }
 
   position: relative;
+  margin-inline: auto;
   width: 100%;
   min-height: 16rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: clamp(0.5rem, 1vw, 0.75rem);
   color: $text-color;
   background: transparent;
   text-align: center;
@@ -81,12 +82,6 @@ body {
 }
 
 @media (min-width: 48rem) {
-  body {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
   .weather-card-current {
     width: min(24rem, calc(100% - 2rem));
     min-height: 27rem;
