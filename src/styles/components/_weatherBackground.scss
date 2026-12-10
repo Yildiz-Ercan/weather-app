@@ -10,6 +10,18 @@
   background: linear-gradient(180deg, #65bdec 0%, #91d1f0 55%, #c4e6f5 100%);
 }
 
+.weather-scene {
+  position: relative;
+}
+
+.weather-scene__animations {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .weather-sun {
   position: absolute;
   top: 1%;
@@ -20,7 +32,7 @@
 
 .weather-sun__glow {
   position: absolute;
-  inset: -18px;
+  inset: 12px;
   border-radius: 50%;
   opacity: 0.55;
   filter: blur(10px);
