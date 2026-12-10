@@ -1,0 +1,138 @@
+@use "../abstracts/variables" as *;
+
+#weather-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background: linear-gradient(180deg, #65bdec 0%, #91d1f0 55%, #c4e6f5 100%);
+}
+
+.weather-sun {
+  position: absolute;
+  top: 1%;
+  right: 3%;
+  width: 130px;
+  height: 130px;
+}
+
+.weather-sun__glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  opacity: 0.55;
+  filter: blur(10px);
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 130, 0.9) 0%,
+    rgba(255, 211, 64, 0.6) 40%,
+    rgba(255, 174, 36, 0.22) 62%,
+    transparent 76%
+  );
+}
+
+.weather-sun__disc {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+
+  background: #ffc928;
+
+  box-shadow: 0 0 18px 5px rgba(255, 225, 105, 0.8);
+
+  opacity: 1;
+}
+
+.weather-clouds {
+  position: absolute;
+  inset: 0;
+}
+
+.weather-cloud {
+  position: absolute;
+  width: 210px;
+  height: 116px;
+  opacity: 0.85;
+  filter: drop-shadow(0 8px 18px rgba(55, 110, 150, 0.06));
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.weather-cloud--one {
+  top: 23%;
+  left: 4%;
+}
+
+.weather-cloud--two {
+  top: 17%;
+  left: calc(4% + 125px);
+  right: auto;
+  width: 175px;
+  height: 97px;
+  opacity: 0.7;
+}
+
+.weather-cloud--three {
+  top: 23%;
+  left: calc(4% + 220px);
+  width: 190px;
+  height: 105px;
+  opacity: 0.75;
+}
+
+.weather-cloud--four {
+  top: 17%;
+  left: calc(4% + 315px);
+  width: 165px;
+  height: 91px;
+  opacity: 0.65;
+}
+
+.weather-cloud--rain .weather-rain-drop {
+  position: absolute;
+  top: 72%;
+  z-index: 2;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #347fa5;
+  opacity: 0;
+  animation: rain-fall 0.9s linear infinite;
+}
+
+.weather-cloud--rain .weather-rain-drop:nth-of-type(1) {
+  left: 30%;
+}
+.weather-cloud--rain .weather-rain-drop:nth-of-type(2) {
+  left: 45%;
+  animation-delay: -0.3s;
+}
+.weather-cloud--rain .weather-rain-drop:nth-of-type(3) {
+  left: 60%;
+  animation-delay: -0.6s;
+}
+.weather-cloud--rain .weather-rain-drop:nth-of-type(4) {
+  left: 75%;
+  animation-delay: -0.45s;
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(0) rotate(15deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(28px) rotate(15deg);
+    opacity: 0;
+  }
+}

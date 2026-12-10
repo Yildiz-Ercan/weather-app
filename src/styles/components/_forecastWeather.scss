@@ -2,7 +2,7 @@
 
 .weather-card-forecast {
   width: calc(100% - 2rem);
-  margin: 0 auto;
+  margin: 1rem auto;
   padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid $glass-border;
   border-radius: 1.5rem;
@@ -23,7 +23,7 @@
     border-bottom: 1px solid $glass-border;
     color: $text-high-emphasis;
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: 650;
     text-align: center;
   }
 

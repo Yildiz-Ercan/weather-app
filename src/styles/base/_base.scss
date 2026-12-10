@@ -11,10 +11,12 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background-color: $background-color;
+  padding: clamp(1rem, 2vw, 1.5rem);
   color: $text-color;
   font-family: "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
 }
 
 img,
@@ -46,4 +48,12 @@ h5,
 h6,
 p {
   margin-top: 0;
+}
+
+.weather-card-current,
+.weather-card-forecast,
+.weather-card-forecasts,
+.stats {
+  position: relative;
+  z-index: 1;
 }
