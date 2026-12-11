@@ -1,15 +1,44 @@
 import { gsap } from "gsap";
 
-const cloudOne = document.querySelector(".weather-cloud--one");
-const cloudTwo = document.querySelector(".weather-cloud--two");
+const FOG_CODES = new Set([1030, 1135, 1147]);
+const SNOW_CODES = new Set([
+  1066, 1114, 1117, 1210, 1213, 1216, 1219, 1222, 1225, 1255, 1258,
+]);
+const RAIN_CODES = new Set([
+  1063, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201,
+  1240, 1243, 1246, 1273, 1276,
+]);
+
+const LIGHTNING_CODES = new Set([1087, 1273, 1276, 1279, 1282]);
 
 export function renderWeatherBackground(forecast) {
   const weather = forecast.current;
-  // TODO const code = weather.condition.code;
+  const code = weather.condition.code;
+  const sky = getSky(weather);
+  const sunOpacity = getSunOpacity(weather);
+
+  gsap.to(".weather-sun", {
+    autoAlpha: sunOpacity,
+    duration: 1.5,
+    ease: "power2.out",
+    overwrite: "auto",
+  });
+
+  gsap.to("#weather-background", {
+    "--sky-top": sky.top,
+    "--sky-middle": sky.middle,
+    "--sky-bottom": sky.bottom,
+    "--fog-opacity": sky.fogOpacity,
+    duration: 2,
+    ease: "power2.out",
+    overwrite: "auto",
+  });
 
   animateSun();
   animateClouds();
-  animateRain();
+  animateRain(RAIN_CODES.has(code));
+  animateLightning(LIGHTNING_CODES.has(code));
+  animateSnow(SNOW_CODES.has(code));
 }
 
 export function animateSun() {
@@ -41,23 +70,94 @@ function animateClouds() {
     return;
   }
 
-  const screenWidth = window.innerWidth;
+  const cloudItems = [...clouds.querySelectorAll(".weather-cloud")];
 
+  if (cloudItems.length === 0) {
+    console.error("Keine Wolken gefunden");
+    return;
+  }
+
+  const groupLeft = Math.min(...cloudItems.map((cloud) => cloud.offsetLeft));
+  const groupRight = Math.max(
+    ...cloudItems.map((cloud) => cloud.offsetLeft + cloud.offsetWidth),
+  );
+
+  const startX = -groupRight;
+  const targetX =
+    (window.innerWidth - (groupRight - groupLeft)) / 2 - groupLeft;
+
+  gsap.killTweensOf(clouds);
   gsap.fromTo(
     clouds,
-    { x: -screenWidth },
+    { x: startX },
     {
-      x: screenWidth,
-      duration: 15,
+      x: targetX,
+      duration: 5,
       ease: "none",
-      repeat: -1,
     },
   );
 }
-
-function animateRain() {
-  const isRaining = true;
+function animateRain(isRaining) {
   document.querySelectorAll(".weather-cloud").forEach((cloud) => {
     cloud.classList.toggle("weather-cloud--rain", isRaining);
   });
+}
+
+function animateLightning(isStorm) {
+  document.querySelectorAll(".weather-cloud").forEach((cloud) => {
+    cloud.classList.toggle("weather-cloud--storm", isStorm);
+  });
+}
+
+function animateSnow(isSnowing) {
+  document.querySelectorAll(".weather-cloud").forEach((cloud) => {
+    cloud.classList.toggle("weather-cloud--snow", isSnowing);
+  });
+}
+
+function getSky(weather) {
+  const code = weather.condition.code;
+  const isFoggy = FOG_CODES.has(code);
+  const isSnowing = SNOW_CODES.has(code);
+
+  if (weather.is_day !== 1) {
+    return {
+      top: "#172033",
+      middle: "#29364b",
+      bottom: "#465267",
+      fogOpacity: isFoggy ? 0.2 : 0,
+    };
+  }
+
+  if (isSnowing) {
+    return {
+      top: "#aeb9c4",
+      middle: "#d0d6dc",
+      bottom: "#eef0f2",
+      fogOpacity: 0,
+    };
+  }
+
+  if (isFoggy) {
+    return {
+      top: "#a0a5a8",
+      middle: "#bdc1c3",
+      bottom: "#d8d9da",
+      fogOpacity: 0.35,
+    };
+  }
+
+  return {
+    top: "#65bdec",
+    middle: "#91d1f0",
+    bottom: "#c4e6f5",
+    fogOpacity: 0,
+  };
+}
+
+function getSunOpacity(weather) {
+  if (weather.is_day !== 1) return 0;
+  if (FOG_CODES.has(weather.condition.code)) return 0.35;
+  if (SNOW_CODES.has(weather.condition.code)) return 0.25;
+  return 1;
 }
