@@ -13,23 +13,23 @@ export function renderStats(weather) {
   const { current, forecast } = weather;
   const today = forecast.forecastday[0];
 
-  card.querySelector(".stats__humidity").textContent =
-    `Feuchtigkeit \n ${current.humidity}%`;
+  card.querySelector(".stats__humidity .stats__value").textContent =
+    `${current.humidity}%`;
 
-  card.querySelector(".stats__feelsLike").textContent =
-    `Gefühlt \n ${current.feelslike_c}°`;
+  card.querySelector(".stats__feelsLike .stats__value").textContent =
+    `${current.feelslike_c}°`;
 
-  card.querySelector(".stats__sunrise").textContent =
-    `Sonnenaufgang \n ${formatSunTime(today.astro.sunrise)}`;
+  card.querySelector(".stats__sunrise .stats__value").textContent =
+    `${formatSunTime(today.astro.sunrise)}`;
 
-  card.querySelector(".stats__sunset").textContent =
-    `Sonnenuntergang \n ${formatSunTime(today.astro.sunset)}`;
+  card.querySelector(".stats__sunset .stats__value").textContent =
+    `${formatSunTime(today.astro.sunset)}`;
 
-  card.querySelector(".stats__precipitation").textContent =
-    `Niederschlag \n ${today.day.totalprecip_mm} mm`;
+  card.querySelector(".stats__precipitation .stats__value").textContent =
+    `${today.day.totalprecip_mm} mm`;
 
-  card.querySelector(".stats__uv-index").textContent =
-    `UV-Index \n ${current.uv}`;
+  card.querySelector(".stats__uv-index .stats__value").textContent =
+    `${current.uv}`;
 
   card.hidden = false;
 }

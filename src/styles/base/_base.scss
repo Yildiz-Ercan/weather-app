@@ -1,5 +1,10 @@
 @use "../abstracts/variables" as *;
 
+:root {
+  --text-on-sky: #{$text-on-sky-day};
+  --text-on-sky-muted: #{$text-on-sky-muted-day};
+}
+
 html {
   min-height: 100%;
   font-size: 16px;
@@ -17,6 +22,11 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
   position: relative;
+}
+
+body.weather-night {
+  --text-on-sky: #{$text-on-sky-night};
+  --text-on-sky-muted: #{$text-on-sky-muted-night};
 }
 
 img,

@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.5rem, 1vw, 0.75rem);
-  color: $text-color;
+  color: var(--text-on-sky);
   background: transparent;
   text-align: center;
 
@@ -27,7 +27,7 @@
   }
 
   &__city {
-    color: $text-high-emphasis;
+    color: var(--text-on-sky);
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -40,10 +40,11 @@
     letter-spacing: -0.08em;
     text-shadow: 0 0.75rem 1.5rem $temperature-shadow;
     margin-bottom: 0.5rem;
+    color: var(--text-on-sky);
   }
 
   &__condition {
-    color: $text-low-emphasis;
+    color: var(--text-on-sky-muted);
     font-size: 1rem;
     font-weight: 650;
   }
@@ -57,7 +58,7 @@
 
   &__min-temp,
   &__max-temp {
-    color: $text-low-emphasis;
+    color: var(--text-on-sky-muted);
     font-size: 0.95rem;
     font-weight: 650;
   }

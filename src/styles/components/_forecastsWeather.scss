@@ -37,6 +37,7 @@
   &__day-name,
   &__temps,
   &__wind {
+    color: var(--text-on-sky-muted);
     margin: 0;
     white-space: nowrap;
   }

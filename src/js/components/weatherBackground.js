@@ -17,6 +17,8 @@ export function renderWeatherBackground(forecast) {
   const sky = getSky(weather);
   const sunOpacity = getSunOpacity(weather);
 
+  document.body.classList.toggle("weather-night", weather.is_day !== 1);
+
   gsap.to(".weather-sun", {
     autoAlpha: sunOpacity,
     duration: 1.5,
