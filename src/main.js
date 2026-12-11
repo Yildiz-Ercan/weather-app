@@ -6,15 +6,17 @@ import {
   hideLoading,
   showLoading,
   showLoadingError,
+  showWeatherScene,
 } from "./js/components/loading";
 import { getWeatherForecast } from "./js/weatherClient";
 import { renderWeatherBackground } from "./js/components/weatherBackground";
 
 async function loadWeather() {
-  showLoading("Lade Wetterdaten...");
+  showLoading("Lade Berlin..."); //TODO durch Suche ergänzen
 
   try {
     const forecast = await getWeatherForecast("Berlin", 3);
+    showWeatherScene();
     renderWeatherBackground(forecast);
     console.log(forecast);
     renderCurrentWeather(forecast);

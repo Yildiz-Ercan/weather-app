@@ -18,12 +18,27 @@ function getCurrentWeatherCard() {
   return element;
 }
 
+function getWeatherScene() {
+  const element = document.querySelector(".weather-scene");
+
+  if (!element) {
+    throw new Error("Die Wetter-Szene wurde nicht gefunden.");
+  }
+
+  return element;
+}
+
+export function showWeatherScene() {
+  getWeatherScene().hidden = false;
+}
+
 export function showLoading(message = "Wetterdaten werden geladen ...") {
   const loading = getLoadingElement();
 
   loading.querySelector(".loading__message").textContent = message;
   loading.classList.remove("loading--hidden", "loading--error");
   getCurrentWeatherCard().hidden = true;
+  getWeatherScene().hidden = true;
 }
 
 export function hideLoading() {
