@@ -1,3 +1,5 @@
+let localTimeInterval;
+
 function getStatsCard() {
   const card = document.querySelector(".stats");
 
@@ -10,8 +12,13 @@ function getStatsCard() {
 
 export function renderStats(weather) {
   const card = getStatsCard();
-  const { current, forecast } = weather;
+  const { location, current, forecast } = weather;
   const today = forecast.forecastday[0];
+
+  const localTimeElement = card.querySelector(
+    ".stats__localtime .stats__value",
+  );
+  updateLocalTime(location.tz_id, localTimeElement);
 
   card.querySelector(".stats__humidity .stats__value").textContent =
     `${current.humidity}%`;
@@ -42,4 +49,24 @@ function formatSunTime(time) {
   if (period === "AM" && hours === 12) hours = 0;
 
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")} Uhr`;
+}
+
+function updateLocalTime(timeZone, element) {
+  if (!element) {
+    throw new Error("Das Ortszeit-Element wurde nicht gefunden.");
+  }
+
+  const formatter = new Intl.DateTimeFormat("de-DE", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const update = () => {
+    element.textContent = `${formatter.format(new Date())} Uhr`;
+  };
+
+  clearInterval(localTimeInterval);
+  update();
+  localTimeInterval = setInterval(update, 60_000);
 }
