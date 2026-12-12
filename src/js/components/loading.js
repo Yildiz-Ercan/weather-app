@@ -28,6 +28,16 @@ function getWeatherScene() {
   return element;
 }
 
+function getWeatherToolbar() {
+  const element = document.querySelector(".weather-toolbar");
+
+  if (!element) {
+    throw new Error("Die Wetter-Toolbar wurde nicht gefunden.");
+  }
+
+  return element;
+}
+
 export function showWeatherScene() {
   getWeatherScene().hidden = false;
 }
@@ -39,11 +49,17 @@ export function showLoading(message = "Wetterdaten werden geladen ...") {
   loading.classList.remove("loading--hidden", "loading--error");
   getCurrentWeatherCard().hidden = true;
   getWeatherScene().hidden = true;
+  getWeatherToolbar().hidden = true;
+
+  getWeatherDetailCards().forEach((card) => {
+    card.hidden = true;
+  });
 }
 
 export function hideLoading() {
   getLoadingElement().classList.add("loading--hidden");
   getCurrentWeatherCard().hidden = false;
+  getWeatherToolbar().hidden = false;
 }
 
 export function showLoadingError(
@@ -53,4 +69,20 @@ export function showLoadingError(
 
   loading.querySelector(".loading__message").textContent = message;
   loading.classList.add("loading--error");
+}
+
+function getWeatherDetailCards() {
+  return [
+    [".weather-card-forecast", "Stundenprognose"],
+    [".weather-card-forecasts", "Tagesprognose"],
+    [".stats", "Statistiken"],
+  ].map(([selector, name]) => {
+    const element = document.querySelector(selector);
+
+    if (!element) {
+      throw new Error(`Die ${name}-Karte wurde nicht gefunden.`);
+    }
+
+    return element;
+  });
 }

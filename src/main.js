@@ -10,24 +10,32 @@ import {
 } from "./js/components/loading";
 import { getWeatherForecast } from "./js/weatherClient";
 import { renderWeatherBackground } from "./js/components/weatherBackground";
+import { initWeatherToolbar } from "./js/components/weatherToolbar";
 
-async function loadWeather() {
-  showLoading("Lade Berlin..."); //TODO durch Suche ergänzen
+async function loadLocation(city) {
+  showLoading(`Lade ${city}...`);
 
   try {
-    const forecast = await getWeatherForecast("Berlin", 3);
+    const forecast = await getWeatherForecast(city, 3);
+
     showWeatherScene();
     renderWeatherBackground(forecast);
-    console.log(forecast);
     renderCurrentWeather(forecast);
     renderForecastWeather(forecast);
     renderForecastsWeather(forecast);
     renderStats(forecast);
     hideLoading();
+
+    return true;
   } catch (error) {
-    console.error("Wetterdaten konnten nicht geladen werden:", error);
+    console.error(
+      `Wetterdaten für ${city} konnten nicht geladen werden:`,
+      error,
+    );
     showLoadingError();
+    return false;
   }
 }
 
-loadWeather();
+const locations = ["Berlin", "Hamburg", "München"];
+initWeatherToolbar(locations, loadLocation);

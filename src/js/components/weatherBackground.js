@@ -8,7 +8,7 @@ const RAIN_CODES = new Set([
   1063, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201,
   1240, 1243, 1246, 1273, 1276,
 ]);
-
+const SLEET_CODES = new Set([1069, 1204, 1207, 1249, 1252]);
 const LIGHTNING_CODES = new Set([1087, 1273, 1276, 1279, 1282]);
 
 export function renderWeatherBackground(forecast) {
@@ -41,6 +41,7 @@ export function renderWeatherBackground(forecast) {
   animateRain(RAIN_CODES.has(code));
   animateLightning(LIGHTNING_CODES.has(code));
   animateSnow(SNOW_CODES.has(code));
+  animatePrecipitation(code);
 }
 
 export function animateSun() {
@@ -115,6 +116,13 @@ function animateSnow(isSnowing) {
   document.querySelectorAll(".weather-cloud").forEach((cloud) => {
     cloud.classList.toggle("weather-cloud--snow", isSnowing);
   });
+}
+
+function animatePrecipitation(code) {
+  const isSleet = SLEET_CODES.has(code);
+
+  animateRain(RAIN_CODES.has(code) || isSleet);
+  animateSnow(SNOW_CODES.has(code) || isSleet);
 }
 
 function getSky(weather) {
