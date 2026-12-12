@@ -36,7 +36,7 @@ export function renderWeatherBackground(forecast) {
     overwrite: "auto",
   });
 
-  animateSun();
+  animateSun(weather.is_day === 1);
   animateClouds();
   animateRain(RAIN_CODES.has(code));
   animateLightning(LIGHTNING_CODES.has(code));
@@ -44,7 +44,13 @@ export function renderWeatherBackground(forecast) {
   animatePrecipitation(code);
 }
 
-export function animateSun() {
+export function animateSun(isDay) {
+  const sunParts = gsap.utils.toArray(".weather-sun__glow, .weather-sun__disc");
+
+  gsap.killTweensOf(sunParts);
+
+  if (!isDay) return;
+
   gsap.to(".weather-sun__glow", {
     scale: 1.12,
     opacity: 1,

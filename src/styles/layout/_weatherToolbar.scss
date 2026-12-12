@@ -62,3 +62,61 @@
   white-space: nowrap;
   clip-path: inset(50%);
 }
+
+.weather-search {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem);
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1rem;
+  transform: translateX(-50%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 30%);
+  color: var(--text-on-sky);
+  backdrop-filter: blur(12px);
+}
+
+.weather-search[hidden] {
+  display: none;
+}
+
+.weather-search__input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 35%);
+  color: inherit;
+}
+
+.weather-search__results {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 15rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.weather-search__result {
+  width: 100%;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.weather-search__result:hover,
+.weather-search__result:focus-visible {
+  background: rgb(255 255 255 / 35%);
+}
+
+.weather-search__message:empty {
+  display: none;
+}

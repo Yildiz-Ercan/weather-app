@@ -306,6 +306,29 @@
       </div>
     </dl>
 
+    <section class="weather-search" aria-label="Stadt suchen" hidden>
+      <label class="visually-hidden" for="weather-city-search"
+        >Stadt suchen</label
+      >
+      <input
+        id="weather-city-search"
+        class="weather-search__input"
+        type="search"
+        placeholder="Stadt eingeben..."
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="weather-search-results"
+        aria-expanded="false"
+      />
+      <ul
+        id="weather-search-results"
+        class="weather-search__results"
+        role="listbox"
+      ></ul>
+      <p class="weather-search__message" aria-live="polite"></p>
+    </section>
+
     <footer class="weather-toolbar" aria-label="Wetter-Navigation" hidden>
       <button
         class="weather-toolbar__settings"

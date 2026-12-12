@@ -12,11 +12,11 @@ import { getWeatherForecast } from "./js/weatherClient";
 import { renderWeatherBackground } from "./js/components/weatherBackground";
 import { initWeatherToolbar } from "./js/components/weatherToolbar";
 
-async function loadLocation(city) {
-  showLoading(`Lade ${city}...`);
+async function loadLocation(location) {
+  showLoading(`Lade ${location.name}...`);
 
   try {
-    const forecast = await getWeatherForecast(city, 3);
+    const forecast = await getWeatherForecast(location.query, 3);
 
     showWeatherScene();
     renderWeatherBackground(forecast);
@@ -29,7 +29,7 @@ async function loadLocation(city) {
     return true;
   } catch (error) {
     console.error(
-      `Wetterdaten für ${city} konnten nicht geladen werden:`,
+      `Wetterdaten für ${location.name} konnten nicht geladen werden:`,
       error,
     );
     showLoadingError();
