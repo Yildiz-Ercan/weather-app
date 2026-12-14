@@ -2,6 +2,7 @@
   &[hidden] {
     display: none;
   }
+
   position: fixed;
   z-index: 10;
   inset-inline: 1rem;
@@ -12,46 +13,60 @@
   align-items: center;
   padding: 0.5rem 1rem;
   color: var(--text-on-sky);
-}
 
-.weather-toolbar__settings {
-  justify-self: start;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+  &__settings,
+  &__save {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
 
-  .weather-toolbar__icon {
+  &__settings {
+    justify-self: start;
+  }
+
+  &__save {
+    justify-self: end;
+
+    &.is-saved {
+      .weather-toolbar__icon {
+        fill: currentColor;
+      }
+    }
+  }
+
+  &__icon {
     width: 1.5rem;
     height: 1.5rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
   }
-}
 
-.weather-toolbar__indicators {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
+  &__indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
 
-.weather-toolbar__dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.45;
+  &__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
 
-  &--active {
-    border-radius: 999px;
-    opacity: 1;
+    &--active {
+      border-radius: 999px;
+      opacity: 1;
+    }
   }
 }
 
@@ -63,15 +78,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
-}
-
-.weather-toolbar__save {
-  @extend .weather-toolbar__settings;
-  justify-self: end;
-}
-
-.weather-toolbar__save.is-saved .weather-toolbar__icon {
-  fill: currentColor;
 }
 
 .weather-search {
@@ -87,47 +93,49 @@
   background: rgb(255 255 255 / 30%);
   color: var(--text-on-sky);
   backdrop-filter: blur(12px);
-}
 
-.weather-search[hidden] {
-  display: none;
-}
+  &[hidden] {
+    display: none;
+  }
 
-.weather-search__input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 45%);
-  border-radius: 0.65rem;
-  background: rgb(255 255 255 / 35%);
-  color: inherit;
-}
+  &__input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 0.65rem;
+    background: rgb(255 255 255 / 35%);
+    color: inherit;
+  }
 
-.weather-search__results {
-  display: grid;
-  gap: 0.35rem;
-  max-height: 15rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
+  &__results {
+    display: grid;
+    gap: 0.35rem;
+    max-height: 15rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
 
-.weather-search__result {
-  width: 100%;
-  padding: 0.65rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
+  &__result {
+    width: 100%;
+    padding: 0.65rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
 
-.weather-search__result:hover,
-.weather-search__result:focus-visible {
-  background: rgb(255 255 255 / 35%);
-}
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 35%);
+    }
+  }
 
-.weather-search__message:empty {
-  display: none;
+  &__message {
+    &:empty {
+      display: none;
+    }
+  }
 }
