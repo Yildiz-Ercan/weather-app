@@ -26,10 +26,12 @@
   color: inherit;
   cursor: pointer;
 
-  svg {
+  .weather-toolbar__icon {
     width: 1.5rem;
     height: 1.5rem;
-    fill: currentColor;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
   }
 }
 
@@ -61,6 +63,15 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
+}
+
+.weather-toolbar__save {
+  @extend .weather-toolbar__settings;
+  justify-self: end;
+}
+
+.weather-toolbar__save.is-saved .weather-toolbar__icon {
+  fill: currentColor;
 }
 
 .weather-search {

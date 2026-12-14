@@ -337,17 +337,53 @@
       <button
         class="weather-toolbar__settings"
         type="button"
-        aria-label="Einstellungen"
+        aria-label="Stadt suchen"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          class="weather-toolbar__icon"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
           <path
-            d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.5-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.6a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.5 2.4-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.5-2.1-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+          />
+          <path
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
           />
         </svg>
       </button>
 
       <div class="weather-toolbar__indicators" aria-hidden="true"></div>
       <span class="visually-hidden" aria-live="polite"></span>
+
+      <button
+        class="weather-toolbar__save"
+        type="button"
+        aria-label="Aktuellen Ort speichern"
+        title="Ort speichern"
+      >
+        <svg
+          class="weather-toolbar__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"
+          />
+        </svg>
+      </button>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

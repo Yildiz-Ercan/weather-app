@@ -17,7 +17,7 @@ async function loadLocation(location) {
 
   try {
     const forecast = await getWeatherForecast(location.query, 3);
-
+    console.log(forecast);
     showWeatherScene();
     renderWeatherBackground(forecast);
     renderCurrentWeather(forecast);
@@ -37,5 +37,5 @@ async function loadLocation(location) {
   }
 }
 
-const locations = ["Berlin", "Hamburg", "München"];
+const locations = ["Berlin"];
 initWeatherToolbar(locations, loadLocation);
